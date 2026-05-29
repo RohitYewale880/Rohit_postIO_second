@@ -1,0 +1,22 @@
+<div class="row" *ngIf="postdata.length > 0;else : nodata">
+        <mat-card class="col-md-4 mt-3 p-4" *ngFor="let post of postdata;trackBy:trackbyfun">
+            <mat-card-title>
+                {{post.title}}
+            </mat-card-title>
+            <mat-card-content>
+                <p>{{post.body}}</p>
+            </mat-card-content>
+            <mat-card-actions class="d-flex justify-content-between">
+                <button 
+                (click)="onEdit(post)"
+                mat-mini-fab color="primary"><mat-icon>edit</mat-icon></button>
+                <button
+                (click)="onRemove(post.id)"
+                mat-mini-fab color="warn"><mat-icon>delete</mat-icon></button>
+            </mat-card-actions>
+        </mat-card>
+</div>
+<ng-template #nodata>
+    <p class="alert alert-info">No Post is added yet!!!</p>
+</ng-template>
+
